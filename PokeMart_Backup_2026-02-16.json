@@ -1,0 +1,30 @@
+{
+  "POKEBALLS": {
+    "img": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png",
+    "items": [
+      {
+        "nombre": "Poké Ball",
+        "precio": 200,
+        "img": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png",
+        "stock": 19,
+        "codigo": "004/165",
+        "edicion": "151 (MEW)",
+        "rareza": "Common"
+      }
+    ]
+  },
+  "BULBASAUR": {
+    "img": "img/categorias/bulbasaur.png",
+    "items": [
+      {
+        "nombre": "bulbasaur",
+        "precio": 3000,
+        "stock": 3,
+        "img": "img/BULBASAUR/bulbasaur-133-188.jpg",
+        "codigo": "133/188",
+        "edicion": "Mega Evolution (MEG)",
+        "rareza": "Illustration Rare"
+      }
+    ]
+  }
+}
