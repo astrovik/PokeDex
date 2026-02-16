@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéMart - Tienda Pokémon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="admin-access" onclick="toggleAdmin()">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png" alt="Admin Mode">
+</div>
+
+<div class="game-screen">
+    <div class="top-bar">
+        <div class="pokedex-sensor-container">
+            <div class="blue-lens-big" onclick="abrirBuscador()" title="BUSCAR">
+                <div class="lens-reflection"></div>
+            </div>
+            <div class="small-lights">
+                <div class="light red"></div>
+                <div class="light yellow"></div>
+                <div class="light green"></div>
+            </div>
+        </div>
+        <span style="margin-top: 15px;">POKéMART</span>
+    </div>
+
+    <div class="pokemart-window">
+        
+        <div id="shop-view">
+            <div class="main-layout">
+                <div class="shop-left-column">
+                    <div class="dialog-box header-box" id="header-container">
+                        <p id="welcome-msg">¡Bienvenido al PokéMart!</p>
+                        <button id="btn-back" class="hidden retro-back-btn" onclick="renderizarCategorias()">ATRÁS</button>
+                    </div>
+                    <div class="item-selection" id="item-grid-container"></div>
+                </div>
+
+                <div class="receipt-area">
+                    <div class="dialog-box receipt-display">
+                        <div id="lista-venta" class="receipt-list"></div>
+                    </div>
+                    <div class="dialog-box total-box">
+                        <div class="total-label">TOTAL:</div>
+                        <div class="total-value-container">
+                            <span id="total-value">0</span> ¥
+                        </div>
+                    </div>
+                    <button class="pokebtn buy-button" onclick="completarCompra()">COMPRAR</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-view" class="hidden">
+            <div class="dialog-box header-box admin-header-controls">
+                <button class="admin-control-btn" onclick="mostrarVistaAdmin('inventario')">INVENTARIO</button>
+                <button class="admin-control-btn" onclick="mostrarVistaAdmin('ventas')">VENTAS</button>
+            </div>
+            
+            <div class="admin-layout">
+                <div class="dialog-box admin-form">
+                    
+                    <div id="admin-inventory-form">
+                        <h3 id="admin-form-title" style="margin-bottom: 10px;">GESTIÓN</h3>
+                        
+                        <div class="admin-tabs-container">
+                            <button class="admin-tab-btn active" id="tab-btn-cat" onclick="cambiarTabAdmin('cat')">CATEGORÍAS</button>
+                            <button class="admin-tab-btn" id="tab-btn-prod" onclick="cambiarTabAdmin('prod')">PRODUCTOS</button>
+                            <button class="admin-tab-btn" id="tab-btn-filtros" onclick="cambiarTabAdmin('filtros')">FILTROS</button>
+                        </div>
+                        
+                        <input type="hidden" id="admin-type" value="cat">
+
+                        <div id="form-content"></div>
+                        
+                        <p style="font-size:6px; color:#2a3c22; margin-bottom:5px; margin-top:10px;">* Dejar imagen vacía para mantener la actual.</p>
+                        <button class="pokebtn" onclick="guardarAdmin()" id="btn-admin-save">GUARDAR</button>
+
+                        <div class="backup-section">
+                            <div class="backup-divider"><span>BASE DE DATOS</span></div>
+                            <div class="backup-buttons-container">
+                                <button class="pokebtn btn-export" onclick="exportarCatalogo()"><span>⬇ EXPORTAR</span></button>
+                                <button class="pokebtn btn-import" onclick="activarImportar()"><span>⬆ IMPORTAR</span></button>
+                            </div>
+                            <input type="file" id="input-import-json" accept=".json" class="hidden" onchange="ejecutarImportacion(this)">
+                        </div>
+                    </div>
+                    
+                    <div id="admin-sales-controls" class="hidden">
+                        <h3>HISTORIAL</h3>
+                        
+                        <div class="sales-mode-buttons">
+                            <button id="btn-mode-daily" class="sales-mode-btn active" onclick="toggleSalesMode('diario')">DIARIO</button>
+                            <button id="btn-mode-monthly" class="sales-mode-btn" onclick="toggleSalesMode('mensual')">MENSUAL</button>
+                        </div>
+
+                        <div class="sales-inputs-container">
+                            <div id="sales-inputs-daily">
+                                <label style="font-size:8px; display:block; margin-bottom:5px;">FECHA:</label>
+                                <input type="date" id="admin-date-filter" class="admin-input-style retro-date-input" style="margin-bottom:0;" onchange="renderizarLogVentas()">
+                            </div>
+
+                            <div id="sales-inputs-monthly" class="hidden">
+                                <label style="font-size:8px; display:block; margin-bottom:5px;">PERIODO:</label>
+                                <div class="sales-input-group">
+                                    <select id="filter-year" class="admin-input-style" style="margin-bottom:0;" onchange="renderizarLogVentas()"></select>
+                                    <select id="filter-month" class="admin-input-style" style="margin-bottom:0;" onchange="renderizarLogVentas()">
+                                        <option value="01">ENERO</option>
+                                        <option value="02">FEBRERO</option>
+                                        <option value="03">MARZO</option>
+                                        <option value="04">ABRIL</option>
+                                        <option value="05">MAYO</option>
+                                        <option value="06">JUNIO</option>
+                                        <option value="07">JULIO</option>
+                                        <option value="08">AGOSTO</option>
+                                        <option value="09">SEPTIEMBRE</option>
+                                        <option value="10">OCTUBRE</option>
+                                        <option value="11">NOVIEMBRE</option>
+                                        <option value="12">DICIEMBRE</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="pokebtn" onclick="descargarReporteAvanzado()" style="font-size:8px; width:100%; margin-bottom: 10px;">DESCARGAR TXT</button>
+                        <button class="pokebtn" onclick="solicitarBorrarHistorial()" style="width:100%; color: var(--error-red);">BORRAR TODO</button>
+                    </div>
+
+                </div>
+
+                <div class="dialog-box admin-table-container">
+                    <div id="inventory-view-wrapper">
+                        <div id="admin-filter-bar" class="admin-filter-bar hidden">
+                            <input type="text" id="admin-search-input" placeholder="BUSCAR..." class="admin-input-style" style="margin-bottom:0; width:auto; flex-grow:1;" oninput="aplicarBusqueda()">
+                            <label id="admin-filter-label" style="margin-left: 10px;">VER:</label>
+                             <input list="admin-cats-datalist" id="admin-product-filter" class="admin-input-style" placeholder="TODAS" style="margin-bottom:0; width:100px;" onchange="listarProductosAdmin()">
+                        </div>
+                        <div class="admin-table-scroll">
+                            <table class="admin-table" id="tabla-inventario">
+                                <thead id="admin-thead"></thead>
+                                <tbody id="admin-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="log-ventas" class="hidden admin-table-scroll"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="speaker-grill"><span></span><span></span><span></span></div>
+    
+    <div id="retro-alert" class="hidden"></div>
+
+    <div id="retro-confirm-modal" class="hidden">
+        <div class="confirm-box">
+            <p id="confirm-text">¿ESTÁ SEGURO?</p>
+            <div class="confirm-buttons">
+                <button class="pokebtn confirm-btn-yes" onclick="confirmarAccion()">SÍ</button>
+                <button class="pokebtn confirm-btn-no" onclick="cerrarConfirmacion()">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="quantity-modal" class="hidden">
+        <div class="dialog-box quantity-box">
+             <h3 id="qty-prod-name" style="margin-bottom: 15px;">PRODUCTO</h3>
+             <img id="qty-prod-img" src="" class="qty-image-preview">
+             <div class="qty-selector-container">
+                 <button class="pokebtn qty-btn-adjust" onclick="ajustarCantidadModal(-1)">-</button>
+                 <input type="number" id="qty-input" value="1" min="1" class="admin-input-style qty-input-display">
+                 <button class="pokebtn qty-btn-adjust" onclick="ajustarCantidadModal(1)">+</button>
+             </div>
+             <p style="font-size:8px; margin: 10px 0;">DISPONIBLE: <span id="qty-stock-avail">0</span></p>
+             <div class="confirm-buttons" style="margin-top: 10px;">
+                 <button class="pokebtn confirm-btn-yes" onclick="confirmarAgregarCarrito()">AGREGAR</button>
+                 <button class="pokebtn confirm-btn-no" onclick="cerrarModalCantidad()">CANCELAR</button>
+             </div>
+        </div>
+    </div>
+
+    <div id="search-modal" class="hidden">
+        <div class="dialog-box search-box">
+            <h3 id="search-modal-title" style="margin-bottom: 15px;">BÚSQUEDA</h3>
+            
+            <div id="search-mode-home" class="hidden">
+                <label style="font-size:8px; display:block; text-align:left; margin-bottom:5px;">BUSCAR CATEGORÍA:</label>
+                <input type="text" id="search-home-cat-input" list="cat-datalist" placeholder="ESCRIBE CATEGORÍA..." class="admin-input-style">
+                <datalist id="cat-datalist"></datalist>
+            </div>
+            
+            <div id="search-mode-category" class="hidden">
+                <p id="search-current-cat-label" style="font-size:8px; margin-bottom:10px; color:#222; text-decoration: underline;">FILTROS:</p>
+                <div class="vertical-filters">
+                    <div class="filter-row">
+                        <label>NOMBRE:</label>
+                        <input type="text" id="filter-name" list="search-cat-items-datalist" class="admin-input-style" placeholder="Elegir...">
+                        <datalist id="search-cat-items-datalist"></datalist>
+                    </div>
+                    <div class="filter-row"><label>CÓDIGO:</label><input type="text" id="filter-code" class="admin-input-style"></div>
+                    <div class="filter-row"><label>RAREZA:</label><input type="text" id="filter-rarity" list="admin-rarity-datalist" class="admin-input-style"></div>
+                    <div class="filter-row"><label>EDICIÓN:</label><input type="text" id="filter-edition" list="master-edition-list" class="admin-input-style" placeholder="Escribir..."></div>
+                </div>
+            </div>
+            
+            <div class="confirm-buttons" style="margin-top: 20px;">
+                <button class="pokebtn" onclick="ejecutarBusquedaContextual()" style="background-color:#4facfe; color:#fff; border-color:#1a73e8;">BUSCAR</button>
+                <button class="pokebtn confirm-btn-no" onclick="cerrarBuscador()">CERRAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-stock-modal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 20000; display: flex; justify-content: center; align-items: center;">
+        <div class="dialog-box" style="width: 320px; text-align: center; border: 4px solid var(--pokemon-border); background: #f2f2f2; box-shadow: 10px 10px 0 rgba(0,0,0,0.5);">
+            <h3 style="margin-bottom: 15px; border-bottom: 2px dashed #ccc; padding-bottom: 10px;">AÑADIR STOCK</h3>
+            <p id="stock-modal-prod-name" style="font-size: 10px; margin-bottom: 5px; color: #222; font-weight: bold;">PRODUCTO</p>
+            <p style="font-size: 8px; margin-bottom: 20px; color: #555;">ACTUAL: <span id="stock-modal-current" style="color: #222; font-weight: bold;">0</span></p>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 25px;">
+                <button class="pokebtn" onclick="ajustarInputStockAdmin(-1)" style="padding: 10px 15px; font-size: 12px; font-weight: bold;">-</button>
+                <input type="number" id="admin-stock-input" value="1" min="1" class="admin-input-style" style="width: 80px; text-align: center; margin: 0; font-size: 14px; height: 40px;">
+                <button class="pokebtn" onclick="ajustarInputStockAdmin(1)" style="padding: 10px 15px; font-size: 12px; font-weight: bold;">+</button>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button class="pokebtn" style="background-color: #98cb98; flex: 1;" onclick="confirmarStockAdmin()">GUARDAR</button>
+                <button class="pokebtn" style="background-color: #d46a6a; color: white; flex: 1;" onclick="cerrarStockModal()">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <datalist id="admin-cats-datalist"></datalist>
+    <datalist id="master-edition-list"></datalist> 
+    <datalist id="admin-rarity-datalist"></datalist> 
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/admin.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        renderizarCategorias();
+        cambiarFormularioAdmin();
+        if(typeof renderizarDatalistEdiciones === 'function') renderizarDatalistEdiciones();
+        if(typeof renderizarDatalistRarezas === 'function') renderizarDatalistRarezas();
+        const dateInput = document.getElementById('admin-date-filter');
+        if (dateInput) dateInput.valueAsDate = new Date();
+        const inputsBusqueda = ['search-home-cat-input', 'filter-name', 'filter-code', 'filter-rarity', 'filter-edition'];
+        inputsBusqueda.forEach(id => {
+            const el = document.getElementById(id);
+            if(el) { el.addEventListener('keypress', function (e) { if (e.key === 'Enter') ejecutarBusquedaContextual(); }); }
+        });
+        
+        // Inicializar selectores de ventas
+        if(typeof initSalesSelectors === 'function') initSalesSelectors();
+    });
+</script>
+</body>
+</html>

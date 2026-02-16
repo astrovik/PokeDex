@@ -1,0 +1,29 @@
+/* Tablet Portrait & Mobile Large (Max width: 850px) */
+@media (max-width: 850px) {
+    body { height: auto; padding: 10px; }
+    .game-screen { height: auto; min-height: 90vh; max-height: none; overflow: visible; }
+    .pokemart-window { height: auto; overflow: visible; padding: 15px; }
+    #shop-view { height: auto; overflow: visible; }
+    
+    .main-layout { grid-template-columns: 1fr; grid-template-rows: auto auto; height: auto; overflow: visible; gap: 20px; }
+    .shop-left-column { height: auto; overflow: visible; }
+    .item-selection { height: 400px; overflow-y: auto; grid-template-columns: repeat(3, 1fr); }
+    .receipt-area { height: 350px; border-top: 4px solid var(--pokemon-border); padding-top: 15px; }
+    
+    .admin-layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: auto; overflow: visible; }
+    .admin-form { height: auto; max-height: 350px; border-bottom: 2px dashed var(--pokemon-border); margin-bottom: 15px; padding-bottom: 15px; padding-right: 0; }
+    .admin-table-container { height: 400px; }
+}
+
+/* Mobile (Max width: 550px) */
+@media (max-width: 550px) {
+    .top-bar { padding: 10px; font-size: 10px; }
+    .pokedex-sensor-container { gap: 10px; }
+    .blue-lens-big { width: 40px; height: 40px; }
+    .item-selection { grid-template-columns: repeat(2, 1fr); height: 300px; }
+    .receipt-area { height: 300px; }
+    .pokemart-window { padding: 10px; }
+    .admin-access img { width: 40px; }
+    .admin-access { bottom: 10px; right: 10px; top: auto; }
+    .confirm-box, .quantity-box, .search-box { width: 90%; }
+}

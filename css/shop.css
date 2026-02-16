@@ -1,0 +1,80 @@
+/* Sensor y Luces */
+.pokedex-sensor-container { display: flex; align-items: flex-start; gap: 20px; cursor: default; }
+@keyframes lensPulse { 0% { box-shadow: 0 0 10px rgba(0,0,0,0.3); } 50% { box-shadow: 0 0 25px rgba(79, 242, 254, 0.6); filter: brightness(1.1); } 100% { box-shadow: 0 0 10px rgba(0,0,0,0.3); } }
+.blue-lens-big { width: 50px; height: 50px; background: radial-gradient(circle at 30% 30%, #4facfe, #00f2fe); background-color: #1a73e8; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 10px rgba(0,0,0,0.3); position: relative; animation: lensPulse 4s infinite ease-in-out; cursor: pointer; transition: transform 0.2s; }
+.blue-lens-big:hover { transform: scale(1.1); filter: brightness(1.2); }
+.lens-reflection { position: absolute; top: 10px; left: 10px; width: 12px; height: 12px; background: rgba(255,255,255,0.8); border-radius: 50%; filter: blur(2px); }
+.small-lights { display: flex; gap: 10px; padding-top: 5px; }
+.light { width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.3); box-shadow: inset 2px 2px 2px rgba(255,255,255,0.5); opacity: 0.5; transition: all 0.1s; cursor: pointer; }
+.light:hover { opacity: 1; filter: brightness(1.4); transform: scale(1.1); }
+.light.red { background: #ff3333; } .light.yellow { background: #ffcc00; } .light.green { background: #33cc33; }
+.speaker-grill { position: absolute; bottom: 20px; right: 30px; display: flex; flex-direction: column; gap: 5px; z-index: 1; }
+.speaker-grill span { width: 40px; height: 4px; background: rgba(0,0,0,0.2); border-radius: 2px; box-shadow: inset 1px 1px 1px rgba(0,0,0,0.3); }
+
+/* Layout Tienda */
+#shop-view { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.main-layout { display: grid; grid-template-columns: 1fr 320px; gap: 30px; flex-grow: 1; height: 100%; overflow: hidden; min-height: 0; }
+.shop-left-column { display: flex; flex-direction: column; gap: 20px; height: 100%; overflow: hidden; min-height: 0; }
+.header-box { display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+
+/* Grid Productos */
+.item-selection { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; overflow-y: auto; min-height: 0; align-content: start; flex-grow: 1; padding-bottom: 20px; padding-right: 5px; }
+.item-selection .pokebtn { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 130px; padding: 10px; }
+.pokebtn.out-of-stock { opacity: 0.6 !important; filter: grayscale(100%) !important; background: #5a6e55 !important; cursor: not-allowed !important; pointer-events: auto; }
+.pokebtn img { width: 50px; height: 50px; margin-bottom: 5px; object-fit: contain; image-rendering: pixelated; }
+.pokebtn span { text-align: center; line-height: 1.2; margin-bottom: 5px; }
+.pokebtn small { margin-top: auto; font-size: 8px; opacity: 0.8; }
+.stock-label { font-size: 7px; color: #000; margin-top: 2px; background: rgba(255,255,255,0.4); padding: 2px; border-radius: 2px; }
+
+/* AQUI ESTA EL ARREGLO DE ESPACIADO */
+.prod-meta-row { 
+    display: flex; 
+    justify-content: center; /* Centrado */
+    gap: 10px;               /* Espacio controlado */
+    width: 100%; 
+    font-size: 7px; 
+    opacity: 0.7; 
+    margin-bottom: 2px; 
+}
+
+/* Carrito */
+.receipt-area { display: flex; flex-direction: column; gap: 15px; height: 100%; overflow: hidden; min-height: 0; }
+.receipt-display { flex-grow: 1; display: flex; flex-direction: column; overflow-y: auto; min-height: 0; padding-right: 5px; margin-bottom: 15px; }
+.receipt-list { flex-grow: 1; padding-bottom: 10px; }
+.receipt-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed rgba(0,0,0,0.3); font-size: 9px; }
+.receipt-details { font-size: 7px; color: #444; margin-top: 2px; display: block; }
+.btn-remove { color: var(--error-red); cursor: pointer; font-size: 8px; font-weight: bold; margin-right: 5px; flex-shrink: 0; }
+.total-box { display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; margin-bottom: 15px; }
+.buy-button { width: 100%; padding: 20px !important; background-color: #ffcb05 !important; color: #222 !important; cursor: pointer; font-family: 'Press Start 2P'; border: 3px solid #c59d00 !important; flex-shrink: 0; text-shadow: 1px 1px 0 #fff; margin-bottom: 2px; }
+.buy-button:active { background-color: #e0b000 !important; }
+
+/* Modal Cantidad y Búsqueda */
+.qty-selector-container { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 15px 0; }
+.qty-btn-adjust { width: 36px; height: 36px; padding: 0; display: flex; justify-content: center; align-items: center; font-size: 16px; font-weight: bold; background-color: #eee; border: 2px solid #333; }
+.qty-btn-adjust.disabled { background-color: #555 !important; color: #888 !important; border-color: #333 !important; cursor: not-allowed !important; opacity: 0.6; pointer-events: none; box-shadow: inset 2px 2px 0 rgba(0,0,0,0.5); }
+.qty-input-display { width: 70px; text-align: center; margin: 0; font-size: 14px; height: 36px; background: #fff; border: 2px solid #333; }
+
+/* ESTILO CARTA MEJORADO */
+.qty-image-preview { 
+    width: auto; 
+    max-width: 100%; 
+    height: 350px;           /* Altura fija grande */
+    aspect-ratio: 2.5 / 3.5; /* Proporción estándar de carta Pokémon */
+    object-fit: contain; 
+    image-rendering: high-quality; 
+    margin: 10px auto; 
+    display: block; 
+    border: 4px solid var(--pokemon-border); 
+    background-color: #222;  /* Fondo oscuro */
+    border-radius: 8px; 
+    padding: 0; 
+    box-shadow: 0 0 15px rgba(0,0,0,0.3); 
+}
+
+.search-box { width: 450px; max-width: 90%; }
+.quantity-box { width: 380px; } /* Ancho aumentado para la carta */
+
+.vertical-filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+.filter-row { display: flex; align-items: center; gap: 10px; text-align: left; }
+.filter-row label { font-size: 7px; width: 80px; flex-shrink: 0; }
+.filter-row input { flex-grow: 1; margin-bottom: 0; padding: 5px; }

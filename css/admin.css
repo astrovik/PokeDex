@@ -1,0 +1,229 @@
+#admin-view { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.admin-header-controls { display: flex; gap: 10px; padding: 10px; margin-bottom: 20px; flex-shrink: 0; }
+.admin-control-btn { flex: 1; background-color: #222; color: #fff; border: 2px solid #000; padding: 10px; font-family: 'Press Start 2P'; font-size: 8px; cursor: pointer; text-align: center; box-shadow: 2px 2px 0 rgba(0,0,0,0.3); transition: transform 0.1s; }
+.admin-control-btn:hover { opacity: 0.9; transform: translateY(1px); }
+.admin-control-btn:active { transform: translateY(2px); box-shadow: 0 0 0 rgba(0,0,0,0.3); }
+
+.admin-layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; flex-grow: 1; overflow: hidden; min-height: 0; padding-bottom: 5px; }
+.admin-form { overflow-y: auto; height: 100%; min-height: 0; display: flex; flex-direction: column; padding-right: 5px; }
+#admin-inventory-form { padding-bottom: 40px; }
+
+/* --- ESTILOS DE PESTAÑAS (TABS) - CAJAS DINÁMICAS --- */
+.admin-tabs-container {
+    display: flex;
+    width: 100%;
+    margin-bottom: 5px; /* Separación leve del contenido */
+    padding: 0;
+    gap: 2px; /* Pequeño espacio entre cajas */
+    box-sizing: border-box;
+    border-bottom: none; /* Quitamos la línea base general */
+}
+
+.admin-tab-btn {
+    flex: 1 1 0;             /* Puede encogerse si falta espacio */
+    background-color: #444;
+    color: #999;
+    border: 3px solid var(--pokemon-border); /* Caja cerrada completa */
+    border-radius: 2px;
+    padding: 10px 2px;       /* Padding lateral reducido para que quepa texto */
+    text-align: center;
+    font-family: 'Press Start 2P';
+    font-size: 7px;          /* Texto un poco más pequeño para prevenir desborde */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    /* Manejo de texto largo */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-tab-btn:hover {
+    background-color: #666;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.admin-tab-btn.active {
+    flex: 3 1 0;             /* La activa crece (3x respecto a las otras) */
+    background-color: var(--pokemon-dialog-bg);
+    color: var(--pokemon-dark-text);
+    font-weight: bold;
+    border-color: var(--pokemon-border);
+    box-shadow: inset 0 0 5px rgba(255,255,255,0.5); /* Efecto presionado/iluminado */
+    transform: none;
+    z-index: 10;
+}
+
+/* Espaciado para el contenido debajo de las pestañas */
+#form-content {
+    margin-top: 15px;
+}
+
+/* --- FIN ESTILOS PESTAÑAS --- */
+
+/* --- ESTILOS CONTROL VENTAS (NUEVO) --- */
+.sales-mode-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.sales-mode-btn {
+    flex: 1;
+    background-color: #444; 
+    color: #fff;
+    border: 2px solid #000;
+    padding: 10px;
+    font-family: 'Press Start 2P';
+    font-size: 8px;
+    cursor: pointer;
+    text-align: center;
+    opacity: 0.6;
+}
+.sales-mode-btn.active {
+    background-color: var(--alert-success-bg); /* Verde estilo GB */
+    color: #000;
+    border-color: var(--alert-success-border);
+    opacity: 1;
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.4);
+}
+
+.sales-inputs-container {
+    background: rgba(0,0,0,0.05);
+    padding: 10px;
+    border: 2px dashed var(--pokemon-border);
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.sales-input-group {
+    display: flex;
+    gap: 5px;
+    width: 100%;
+}
+/* -------------------------------------- */
+
+.admin-table-container { height: 100%; background-color: var(--pokemon-dialog-bg); border: 3px solid var(--pokemon-border); border-radius: 4px; padding: 5px; display: flex; flex-direction: column; overflow: hidden; }
+#inventory-view-wrapper { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.admin-filter-bar { display: flex; gap: 10px; align-items: center; padding-bottom: 10px; border-bottom: 1px dashed var(--pokemon-border); margin-bottom: 10px; flex-shrink: 0; }
+.admin-table-scroll { overflow-y: auto; flex-grow: 1; min-height: 0; }
+
+.admin-input-style { background: #e0f0f0; border: 2px solid var(--pokemon-border); padding: 10px; font-family: 'Press Start 2P'; font-size: 8px; outline: none; width: 100%; box-sizing: border-box; display: block; margin-bottom: 10px; appearance: none; color: #000; }
+.file-upload-wrapper { margin-bottom: 10px; width: 100%; }
+.file-upload-wrapper label.pokebtn { width: 100%; display: block; margin: 0; }
+#btn-admin-save { width: 100%; margin-top: 10px; }
+.hidden-input { display: none; }
+.file-name-display { display: block; font-size: 6px; margin-top: 5px; color: var(--pokemon-dark-text); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+
+/* Tabla y Botones */
+.admin-table { width: 100%; border-collapse: collapse; text-align: left; }
+.admin-table th { border-bottom: 2px solid var(--pokemon-border); padding-bottom: 10px; font-size: 7px; position: sticky; top: 0; background: var(--pokemon-dialog-bg); z-index: 10; } 
+.admin-table td { padding: 10px 0; font-size: 7px; vertical-align: middle; }
+.admin-img-preview { width: 24px; height: 24px; object-fit: contain; display: block; }
+.btn-edit { color: #000; cursor: pointer; margin-right: 8px; font-weight: bold;}
+.btn-delete { color: var(--error-red); cursor: pointer; font-weight: bold;}
+.btn-move { background-color: var(--pokemon-dialog-bg); border: 2px solid var(--pokemon-border); color: var(--pokemon-dark-text); padding: 2px 5px; margin: 0 2px; font-size: 8px; cursor: pointer; font-family: 'Press Start 2P'; box-shadow: 2px 2px 0 rgba(0,0,0,0.2); }
+.btn-move:hover { background-color: var(--pokemon-dark-text); color: var(--pokemon-light-text); }
+
+/* --- Botón Rápido de Stock (+) --- */
+.btn-add-stock {
+    background-color: #98cb98; /* Verde Gameboy */
+    color: #000;
+    border: 2px solid var(--pokemon-border);
+    cursor: pointer;
+    font-family: 'Press Start 2P';
+    font-size: 10px;
+    padding: 2px 6px;
+    margin-left: 8px;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+    transition: transform 0.1s;
+}
+.btn-add-stock:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-add-stock:active { transform: translateY(2px); box-shadow: none; }
+
+/* Logs */
+.log-entry { background: #fff; padding: 10px; margin-bottom: 10px; border: 1px dashed #000; font-family: 'Courier New', monospace; font-size: 10px; color: #000; opacity: 1; }
+.log-header { font-weight: bold; border-bottom: 1px dashed #000; padding-bottom: 5px; margin-bottom: 5px; display:flex; justify-content:space-between; align-items: center; }
+.log-item { display: flex; justify-content: space-between; font-size: 9px; margin-bottom: 2px; }
+.log-total { border-top: 1px dashed #000; margin-top: 5px; padding-top: 5px; text-align: right; font-weight: bold; }
+.btn-delete-log { cursor: pointer; color: var(--error-red); font-weight: bold; margin-left: 10px; }
+.btn-delete-log:hover { text-decoration: underline; }
+.daily-total-display { background-color: #222; color: #fff; padding: 15px; margin-top: 20px; border: 4px solid #000; box-shadow: 4px 4px 0 rgba(0,0,0,0.2); text-align: center; font-family: 'Press Start 2P'; }
+
+/* Estilo Calendario Específico */
+.retro-date-input { 
+    font-family: 'Press Start 2P', cursive;
+    background-color: #222; 
+    color: #c0392b;         
+    border: 3px solid #555;
+    padding: 10px;
+    font-size: 10px;
+    cursor: pointer;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.8);
+    text-align: center;
+    border-radius: 4px;
+    color-scheme: dark;
+    width: 100%;
+}
+
+.retro-date-input::-webkit-calendar-picker-indicator { 
+    cursor: pointer; 
+    filter: invert(1); 
+    opacity: 0.8;
+    margin-left: 10px;
+}
+
+.retro-date-input:hover {
+    border-color: #c0392b;
+    box-shadow: 0 0 10px rgba(192, 57, 43, 0.4);
+}
+
+/* --- Estilos Sección Respaldo --- */
+.backup-section { margin-top: 25px; display: flex; flex-direction: column; gap: 10px; }
+.backup-divider { display: flex; align-items: center; justify-content: center; border-bottom: 2px dashed var(--pokemon-border); line-height: 0.1em; margin: 10px 0 15px 0; }
+.backup-divider span { background: #f2f2f2; padding: 0 10px; font-size: 8px; color: #555; font-family: 'Press Start 2P'; }
+.backup-buttons-container { display: flex; gap: 10px; }
+.btn-export { background-color: #333 !important; color: #fff !important; border-color: #000 !important; flex: 1; font-size: 8px !important; padding: 12px !important; }
+.btn-import { background-color: #ffcb05 !important; color: #202020 !important; border-color: #c59d00 !important; flex: 1; font-size: 8px !important; padding: 12px !important; }
+.btn-export:hover, .btn-import:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn-export:active, .btn-import:active { transform: translateY(0); }
+
+/* --- ESTILOS PARA EL MODAL PERSONALIZADO (PRINT) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pokedialog {
+    background-color: var(--pokemon-bg);
+    border: 4px solid var(--pokemon-dark-text);
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.4);
+    padding: 25px;
+    text-align: center;
+    max-width: 90%;
+    font-family: 'Press Start 2P', monospace;
+}
+
+/* --- ESTILOS PARA IMPRESIÓN / PDF --- */
+@media print {
+    body * { visibility: hidden; }
+    .printable-area, .printable-area * { visibility: visible; }
+    .printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        border: none !important;
+    }
+    button { display: none !important; }
+}
