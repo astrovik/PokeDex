@@ -17,10 +17,31 @@
 
 body {
     background-color: #1a1a1a; 
-    background-image: repeating-linear-gradient(transparent, transparent 2px, var(--line-color) 2px, var(--line-color) 4px);
     font-family: 'Press Start 2P', cursive;
     display: flex; justify-content: center; align-items: center; 
     min-height: 100vh; margin: 0; padding: 10px; overflow-x: hidden;
+    position: relative; 
+}
+
+/* CONFIGURACIÓN DEL FONDO CON IMAGEN TRANSPARENTE (SIN BLUR) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+    
+    background-image: url('../img/bg-map.png');
+    
+    /* Ajuste para que ocupe todo el espacio sin recortes */
+    background-size: 100% 100%; 
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* CAMBIO: Opacidad al 60% (ajustable) y sin desenfoque */
+    opacity: 0.6; 
 }
 
 .admin-access { position: fixed; top: 20px; right: 20px; cursor: pointer; z-index: 100; transition: transform 0.2s; }

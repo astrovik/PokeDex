@@ -175,6 +175,7 @@ function cambiarFormularioAdmin() {
     const searchInput = document.getElementById('admin-search-input');
     const datalistCats = document.getElementById('admin-cats-datalist');
     const btnSave = document.getElementById('btn-admin-save');
+    const backupSection = document.getElementById('admin-backup-section');
 
     editTarget = null;
     if(btnSave) btnSave.innerText = "GUARDAR";
@@ -183,6 +184,12 @@ function cambiarFormularioAdmin() {
     filterBar.classList.remove('hidden');
     filterInput.classList.remove('hidden');
     filterLabel.classList.remove('hidden');
+    
+    // Controlar visibilidad del backup section (Solo en Categorías)
+    if (backupSection) {
+        if (type === 'cat') backupSection.classList.remove('hidden');
+        else backupSection.classList.add('hidden');
+    }
     
     datalistCats.innerHTML = '';
     Object.keys(catalogo).forEach(c => {
@@ -267,7 +274,8 @@ function listarProductosAdmin() {
             const match = p.nombre.toLowerCase().includes(searchTerm) || (p.codigo && p.codigo.toLowerCase().includes(searchTerm));
             if (searchTerm && !match) return;
             const imgUrl = p.img || DEFAULT_IMG;
-            html += `<tr><td><img src="${imgUrl}" class="admin-img-preview" onerror="this.src='${DEFAULT_IMG}'"></td><td><div style="display:flex; flex-direction:column;"><span>${p.nombre}</span><span style="font-size:6px; opacity:0.7;">${p.codigo||''}</span></div></td><td style="white-space:nowrap; vertical-align:middle;">${p.stock} <button class="btn-add-stock" onclick="sumarStockRapido('${cat}', ${idx})">+</button></td><td style="white-space:nowrap;"><button class="btn-move" onclick="moverProducto('${cat}', ${idx}, -1)">▲</button><button class="btn-move" onclick="moverProducto('${cat}', ${idx}, 1)">▼</button></td><td><span class="btn-edit" onclick="prepararEdicionElemento('prod','${cat}',${idx})">EDIT</span><span class="btn-delete" onclick="borrarElemento('prod','${cat}',${idx})">X</span></td></tr>`;
+            // Aquí se aplica el wrapper para alinear el stock
+            html += `<tr><td><img src="${imgUrl}" class="admin-img-preview" onerror="this.src='${DEFAULT_IMG}'"></td><td><div style="display:flex; flex-direction:column;"><span>${p.nombre}</span><span style="font-size:6px; opacity:0.7;">${p.codigo||''}</span></div></td><td style="white-space:nowrap; vertical-align:middle;"><div class="stock-control-wrapper"><span>${p.stock}</span><button class="btn-add-stock" onclick="sumarStockRapido('${cat}', ${idx})">+</button></div></td><td style="white-space:nowrap;"><button class="btn-move" onclick="moverProducto('${cat}', ${idx}, -1)">▲</button><button class="btn-move" onclick="moverProducto('${cat}', ${idx}, 1)">▼</button></td><td><span class="btn-edit" onclick="prepararEdicionElemento('prod','${cat}',${idx})">EDIT</span><span class="btn-delete" onclick="borrarElemento('prod','${cat}',${idx})">X</span></td></tr>`;
         });
     });
     tbody.innerHTML = html;

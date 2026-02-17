@@ -5,7 +5,7 @@
 .admin-control-btn:active { transform: translateY(2px); box-shadow: 0 0 0 rgba(0,0,0,0.3); }
 
 .admin-layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; flex-grow: 1; overflow: hidden; min-height: 0; padding-bottom: 5px; }
-.admin-form { overflow-y: auto; height: 100%; min-height: 0; display: flex; flex-direction: column; padding-right: 5px; }
+.admin-form { overflow-y: auto; height: 100%; min-height: 0; display: flex; flex-direction: column; padding: 15px; } /* Ajuste de simetría aquí */
 #admin-inventory-form { padding-bottom: 40px; }
 
 /* --- ESTILOS DE PESTAÑAS (TABS) - CAJAS DINÁMICAS --- */
@@ -126,6 +126,8 @@
 .btn-move:hover { background-color: var(--pokemon-dark-text); color: var(--pokemon-light-text); }
 
 /* --- Botón Rápido de Stock (+) --- */
+.stock-control-wrapper { display: flex; justify-content: space-between; align-items: center; width: 50px; } /* Wrapper para alineación */
+
 .btn-add-stock {
     background-color: #98cb98; /* Verde Gameboy */
     color: #000;
